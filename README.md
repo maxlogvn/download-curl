@@ -5,7 +5,7 @@ Thư viện trích xuất thông tin tải xuống từ trang download.com.vn s�
 ## Cài đặt
 
 ```bash
-npm install
+npm install github:maxlogvn/download-curl
 npx playwright install chromium
 ```
 
