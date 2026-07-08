@@ -7,7 +7,7 @@ export async function curl(curl_link: string) {
   await page.goto(curl_link, { waitUntil: "networkidle" });
 
   const curl = new Curl(curl_link);
-  const title = await curl.getTile(page);
+  const title = await curl.getTitle(page);
   const thumbnail = await curl.getThumbnail(page);
   const content = await curl.getContent(page);
   const directDownload = await curl.getDirectLink(page);

@@ -7,26 +7,34 @@ export class Curl {
     this.url = url;
   }
 
+  // Lấy id của bài viết/nội dung (chưa implement)
   async getId() {}
-  async getTile(page: Page) {
-    return (await page.locator("h1").first().textContent())?.trim() ?? "";
+
+  // Lấy tiêu đề bài viết (thẻ h1 đầu tiên trên trang)
+  async getTitle(page: Page): Promise<string> {
+    const title = await page.locator("h1").first().textContent();
+    return title?.trim() ?? "";
   }
-  async getThumbnail(page: Page) {
-    return (
-      (
-        await page
-          .locator(".screenshots .featured-image img")
-          .getAttribute("src")
-      )?.trim() ?? ""
-    );
+
+  // Lấy link ảnh thumbnail (ảnh đại diện trong phần screenshots)
+  async getThumbnail(page: Page): Promise<string> {
+    const thumbnailUrl = await page
+      .locator(".screenshots .featured-image img")
+      .getAttribute("src");
+    return thumbnailUrl?.trim() ?? "";
   }
-  async getContent(page: Page) {
-    return (await page.locator(".textview").first().innerHTML())?.trim() ?? "";
+
+  // Lấy nội dung HTML của bài viết (phần textview)
+  async getContent(page: Page): Promise<string> {
+    const html = await page.locator(".textview").first().innerHTML();
+    return html?.trim() ?? "";
   }
-  async getDirectLink(page: Page) {
-    return (
-      (await page.locator("#permalink").getAttribute("downloadurl"))?.trim() ??
-      ""
-    );
+
+  // Lấy direct link (link tải trực tiếp) từ nút permalink
+  async getDirectLink(page: Page): Promise<string> {
+    const downloadUrl = await page
+      .locator("#permalink")
+      .getAttribute("downloadurl");
+    return downloadUrl?.trim() ?? "";
   }
 }
