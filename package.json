@@ -23,6 +23,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "demo": "npx tsx tests/demo.ts",
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
